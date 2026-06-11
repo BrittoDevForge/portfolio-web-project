@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { FaGithub } from 'react-icons/fa';
 import { ExternalLink, Zap, CheckCircle2, Clock4, ArrowUpRight, Layers } from 'lucide-react';
 import { useProfile } from '../hooks/useProfile';
+import { API_URL } from '../config';
 
 interface Project {
   _id: string;
@@ -354,7 +355,7 @@ const Projects: React.FC = () => {
   const { profile } = useProfile();
 
   useEffect(() => {
-    fetch('http://localhost:5000/api/projects')
+    fetch(`${API_URL}/projects`)
       .then(r => r.json())
       .then(d => { if (Array.isArray(d)) setProjects(d); setLoading(false); })
       .catch(() => setLoading(false));
